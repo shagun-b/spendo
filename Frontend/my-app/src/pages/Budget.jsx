@@ -5,15 +5,14 @@ import { FaArrowTrendDown } from "react-icons/fa6";
 import { GrCurrency } from "react-icons/gr";
 
 const Budget = ({expenses,onBudget}) => {
-    console.log(expenses)
     const [budget, setBudget] = useState(null)
-    const bamount=budget?budget[0].amount:0
+    const bamount= 10
     const income=expenses.filter(item => item.type === 'income');
     const totalIncome = income.reduce((accumulator, currentValue) => {return accumulator + currentValue.amount;}, 0);
     const expense = expenses.filter(item => item.type === 'expense');
     const totalExpenses = expense.reduce((accumulator, currentValue) => {return accumulator + currentValue.amount;}, 0);
-    console.log(`The total amount for all expenses is:${totalExpenses}`);
-    const percentage = budget ? Math.round((totalExpenses / budget[0].amount) * 100) : 0;
+    // console.log(`The total amount for all expenses is:${totalExpenses}`);
+    const percentage = budget ? Math.round((totalExpenses / 10) * 100) : 0;
 
     let statusMessage = "";
     let statusColor = "";
@@ -35,7 +34,6 @@ const Budget = ({expenses,onBudget}) => {
     useEffect(()=>{
               const fetchBudget = async () => {
                 const token = localStorage.getItem("token");
-                console.log(token)
                     try{
                       
                         const res = await axios.get(`http://localhost:8000/api/v1/user/getbudget`,
@@ -44,17 +42,17 @@ const Budget = ({expenses,onBudget}) => {
                             }}
                         );
                             
-                            console.log(res.data.budget)
+                            console.log(res.data)
                             setBudget(res.data.budget);
-                            
                         } 
                         catch (error) {
                             console.error("Error fetching budget:", error.message);
                         }
+                        
+                    };
                     
-                        };
-    
-                   fetchBudget();
+                    fetchBudget();
+                    console.log(budget)
             
       }, []);
 
@@ -85,7 +83,7 @@ const Budget = ({expenses,onBudget}) => {
             
         <div className='bg-purple-800/60 text-white rounded-t-2xl p-2 mt-8'>
             <p className='font-semibold text-lg mb-3'>{budget?.[0]?.title}</p>
-            <p className='text-md font-semibold'>{budget?`${budget[0].amount-totalExpenses} left of ${budget[0].amount}`:"No Budget Available"}</p>
+            <p className='text-md font-semibold'>{budget?`${10-totalExpenses} left of ${10}`:"No Budget Available"}</p>
         </div>
         <div className='bg-slate-50 px-3 py-6 rounded-b-2xl shadow-xl mb-5'>
             <div className='h-6 rounded-full bg-slate-300 overflow-hidden mt-5'>

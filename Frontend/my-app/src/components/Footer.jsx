@@ -22,8 +22,8 @@ const Footer = () => {
                 <li>Reviews</li>
             </ul>
         </div>
-        <div className='me-3'>
-            <h4 className='font-bold text-xl'>All your biz stuff</h4>
+        <div className='me-3 hidden md:block'>
+            <h4 className='font-bold text-xl '>All your biz stuff</h4>
             <p className='text-gray-100'>One chill place.
                 From sales to socials, money to merch — we keep it all<br/>
                  in sync so you can focus on the glow-up, not the chaos.</p>

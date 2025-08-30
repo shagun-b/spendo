@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link,useNavigate } from 'react-router-dom'
 import report from '../assets/report.jpg'
 
-const Login = ({setUser}) => {
+const Login = ({setUser,children}) => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const navigate=useNavigate()
@@ -35,6 +35,7 @@ const Login = ({setUser}) => {
 
 
     return (
+        <div className='flex flex-col'> 
         <div className='flex justify-center md:justify-between items-center min-h-screen w-screen'>
             <div className='bg-purple-100 lg:w-1/2 min-h-96 rounded-e-3xl hidden md:flex flex-col'>
                 <img src={report} className='md:w-11/12 rounded-2xl shadow-lg md:ms-16 lg:ms-28 mb-8' />
@@ -48,7 +49,10 @@ const Login = ({setUser}) => {
                 <p className='mt-2 mx-2 text-gray-500 text-[min(5vw,1rem)] leading-[150%] tracking-[-0.01em]'>Don't Have Account?<Link to='/Signup'>
                 <span className=' text-purple-800 opacity-60 cursor-pointer font-semibold text-[min(5vw,1rem)] leading-[150%] tracking-[-0.01em]'> Sign up</span></Link></p>
             </div>
-        </div>
+            </div>
+            {children}
+            </div>
+        
     )
 }
 

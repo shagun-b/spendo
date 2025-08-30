@@ -26,7 +26,7 @@ const Sidemenu = ({user}) => {
   return (
     <div>
       {user &&(<>
-        <aside className=' hidden md:flex flex-col justify-between font-poppins bg-white w-52 h-full pt-24 px-1 pb-2 '>
+        <aside className=' fixed hidden md:flex flex-col justify-between font-poppins bg-white w-52 h-full pt-24 px-1 pb-2 '>
             <div>
                 <p className='flex flex-col justify-center items-center text-xl font-poppins mx-12 mt-1 text-center'><img src={avatar} className="w-13 h-12" />{username}</p>
                 <br></br>

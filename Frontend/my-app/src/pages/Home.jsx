@@ -3,7 +3,7 @@ import main from '../assets/main.png'
 import budget from '../assets/budget.jpg'
 import report from '../assets/report.jpg'
 
-const Home = () => {
+const Home = ({children}) => {
   return (
     <div className='bg-white min-h-screen w-screen'>
       <div className='flex items-center flex-col'>
@@ -66,6 +66,7 @@ const Home = () => {
           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat earum dignissimos harum architecto? Saepe quasi doloremque aut rem sint perspiciatis? Explicabo accusamus nemo animi maiores similique vel earum sint harum.</p>
         </div>
       </div>
+      {children}
     </div>
   )
 }

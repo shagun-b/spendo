@@ -119,12 +119,12 @@ useEffect(()=>{
       <main className='flex'>
        <Sidemenu user={user}/>
         <Routes> 
-            <Route path='/' element={user ? <Navigate to="/Transfer" /> : <Home />}/>
+            <Route path='/' element={user ? <Navigate to="/Transfer" /> : <Home><Footer/></Home>}/>
             <Route  path='/Transfer' element={<Transfer onAdd={onAdd} onE={onE} onT={onT} onF={onF} onS={onS} onG={onG} expenses={expenses} setExpenses={setExpenses} highlightedId={highlightedId}/>} />
             <Route path='/Report' element={<Report/>} />
             <Route path='/Budget' element={<Budget expenses={expenses} onBudget={onBudget} />} />
-            <Route path='/Login' element={<Login setUser={setUser}/>}/>
-            <Route path='/Signup' element={<Signup/>}/>
+            <Route path='/Login' element={<Login setUser={setUser}><Footer/></Login>}/>
+            <Route path='/Signup' element={<Signup><Footer/></Signup>}/>
             <Route path='/data' element={<Data/>}/>
         </Routes>
         
@@ -137,7 +137,7 @@ useEffect(()=>{
         {fpop && <FoodPop onClose={()=>setFpop(false)} expenses={expenses} setExpenses={setExpenses} />}
         {spop && <Shopping onClose={()=>setSpop(false)} expenses={expenses} setExpenses={setExpenses} />}
         {gpop && <GroceryPop onClose={()=>setGpop(false)} expenses={expenses} setExpenses={setExpenses} />}
-        <Footer/>
+        
     </div>
   )
 }

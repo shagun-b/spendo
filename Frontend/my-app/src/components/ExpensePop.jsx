@@ -20,7 +20,7 @@ const Transfer = ({ expenses, setExpenses, onClose }) => {
 
     const handleDelete = async (id) => {
         try {
-            await axios.delete(`http://localhost:8000/api/v1/user/deleteexpense/${id}`);
+            await axios.delete(`http://localhost:5174/api/v1/user/deleteexpense/${id}`);
             setExpenses(expenses.filter((box) => box._id !== id));
             console.log("deleted", id);
         } catch (error) {
